@@ -44,4 +44,3 @@ Em ambientes que bloqueiam subprocessos: `node --test --test-isolation=none test
 Biblioteca PDF: Mozilla PDF.js / pdfjs-dist 6.5.438, distribuída em `vendor/`, licença Apache-2.0 em `vendor/LICENSE`. Arquivos locais, sem CDN em tempo de uso. Documentação: https://mozilla.github.io/pdf.js/
 
 Para adicionar exames/aliases, edite `engine.mjs` e acrescente exemplos representativos aos testes. Para oferecer interpretação de layouts arbitrários por IA/OCR, use um backend separado e avalie o tratamento dos dados antes de integrá-lo. Chaves de API nunca devem ir no JavaScript público.
-
