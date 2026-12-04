@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 let importWarnings=[],busy=false,version=0;
 const status=(message,error=false)=>{$('status').textContent=message;$('status').classList.toggle('error',error);};
 const node=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e;};
-function invalidate(){version++;$('result-content').hidden=true;$('summary').value='';$('empty').hidden=false;$('audit').hidden=true;$('ignored').hidden=true;$('issues-box').hidden=true;$('count').textContent='0 resultados';status('Fonte alterada. Gere o resumo para atualizar.');}
+function invalidate(){version++;$('result-content').hidden=true;$('summary').value='';$('empty').hidden=false;$('audit').hidden=true;$('audit-body').replaceChildren();$('ignored').hidden=true;$('ignored-list').replaceChildren();$('issues-box').hidden=true;$('issues').replaceChildren();$('count').textContent='0 resultados';status('Fonte alterada. Gere o resumo para atualizar.');}
 function generate(){
  if(busy)return;
  if(!$('source').value.trim()){status('Cole os resultados ou escolha um PDF primeiro.',true);$('source').focus();return;}
@@ -53,3 +53,4 @@ for(const type of ['dragenter','dragover'])$('dropzone').addEventListener(type,e
 for(const type of ['dragleave','drop'])$('dropzone').addEventListener(type,e=>{e.preventDefault();$('dropzone').classList.remove('dragover');});
 $('dropzone').addEventListener('drop',e=>importPDF(e.dataTransfer.files[0]));
 window.addEventListener('pagehide',()=>{$('source').value='';$('summary').value='';$('audit-body').replaceChildren();$('ignored-list').replaceChildren();});
+
