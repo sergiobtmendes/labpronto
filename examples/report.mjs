@@ -1,0 +1,25 @@
+// Fictional values and administrative text, authored only for demonstration/testing.
+function footer(n) {
+ return `\nColetado em(18/09/2026 06:15) Liberado em (18/09/2026 08:30)\nLiberação: Equipe fictícia\nObservação\nExames de laboratório devem ser conferidos no original.\n${n}/12`;
+}
+function page(body, n, collection = true) {
+ return `Exames de Análises Clínicas\nPaciente: EXEMPLO FICTÍCIO, SEM DADOS REAIS\nEmissão: 19/09/2026 10:30\n${body}${collection ? footer(n) : '\n' + n + '/12'}`;
+}
+const material = 'MATERIAL: SORO\nMÉTODO: QUÍMICA SECA';
+const note = 'Nota: Novos intervalos de referência a partir de 07/04/2024.\nReferências: Texto bibliográfico fictício, 2020; 12(3):10-20.';
+export const REPORT_SAMPLE = [
+ page(`BILIRRUBINAS TOTAIS E FRAÇÕES INTERVALO DE REFERÊNCIA\n${material}\nBILIRRUBINA TOTAL: 0.42 mg/dL De: 0.2 até 1.3 mg/dL\nBILIRRUBINA DIRETA: 0.12 mg/dL Até: 0.3 mg/dL\nBILIRRUBINA INDIRETA: 0.30 mg/dL Até: 1.1 mg/dL\n${note}`,1),
+ page(`CREATININA INTERVALO DE REFERÊNCIA\n${material}\nRESULTADO: 0.86 mg/dL De: 0.7 até 1.20 mg/dL\n${note}\nTFG - TAXA DE FILTRAÇÃO GLOMERULAR.: Acima de 60 mL/min/1.73m2\nMÉTODO: CKD-EPI (2021)\n88 mL/min/1.73m2\nNotas:\nA TFG deve ser conferida no laudo.\nEquação utilizada:\nCKD-EPI (2021) usando apenas creatinina: TFG (mL/min/1,73 m2) = 142 × min (creatinina/k, 1)`,2),
+ page(`FOSFATASE ALCALINA INTERVALO DE REFERÊNCIA\n${material}\nRESULTADO: 98.0 U/L De: 38 até 126 U/L\n${note}`,3),
+ page(`GASOMETRIA VENOSA INTERVALO DE REFERÊNCIA\nMATERIAL: SANGUE HEPARINIZADO\nMÉTODO: POTENCIOMETRIA\npH: 7.36 De: 7.32 até 7.43\nPCO2: De: 41 até 55 mmHg\nPO2: 44 mmHg De: 30 até 50 mmHg\n42 mmHg\nHCO3: 23.6 mmol/L De: 22 até 29 mmol/L\nTCO2: 24.8 mmol/L De: 22 até 26 mmol/L\nBE: -1.2 mmol/L De: -2 até 3 mmol/L\nSO2: 78 % De: 60 até 85 %\nSÓDIO: 137 mmol/L De: 136 até 145 mmol/L\nPOTÁSSIO: 4.0 mmol/L De: 3.4 até 4.5 mmol/L\nCÁLCIO IÔNICO: 1.18 mmol/L De: 1.16 até 1.31 mmol/L\nGLICOSE: 96 mg/dL De: 70 até 100 mg/dL\nÁCIDO LÁTICO: 1.1 mmol/L De: 0.9 até 1.7 mmol/L\n${note}`,4),
+ page(`GAMA GT - GAMA-GLUTAMIL TRANSFERASE INTERVALO DE REFERÊNCIA\n${material}\nRESULTADO: 62 U/L De: 15 até 73 U/L\n${note}${footer(5)}\nPOTÁSSIO INTERVALO DE REFERÊNCIA\n${material}\nRESULTADO: 4.2 mmol/L De: 3.8 até 4.9 mmol/L\n${note}`,5),
+ page(`SÓDIO INTERVALO DE REFERÊNCIA\n${material}\nRESULTADO: 139 mmol/L De: 137 até 145 mmol/L\n${note}${footer(6)}\nPCR - PROTEINA C REATIVA QUANTITATIVA INTERVALO DE REFERÊNCIA\n${material}\nRESULTADO: 0.40 mg/dL Inferior a 1.00 mg/dL\n${note}`,6),
+ page(`PROTEINAS TOTAIS E FRAÇÕES INTERVALO DE REFERÊNCIA\n${material}\nPROTEINA TOTAL: 6.70 g/dL De: 6.3 até 8.2 g/dL\nALBUMINA: 3.80 g/dL De: 3.5 até 5 g/dL\nGLOBULINA: 2.9 g/dL De: 1.3 até 4.7 g/dL\n${note}${footer(7)}\nTGO/AST - ASPARTATO AMINOTRANSFERASE INTERVALO DE REFERÊNCIA\n${material}\nRESULTADO: 29.0 U/L De: 17 até 59 U/L\n${note}`,7),
+ page(`TGP/ALT - ALANINA AMINOTRANSFERASE INTERVALO DE REFERÊNCIA\n${material}\nRESULTADO: 31.0 U/L Até: 50 U/L\n${note}${footer(8)}\nUREIA INTERVALO DE REFERÊNCIA\n${material}\nRESULTADO: 35.0 mg/dL De: 19.0 até 43.0 mg/dL\n${note}`,8),
+ page(`TEMPO DE PROTROMBINA INTERVALO DE REFERÊNCIA\nMATERIAL: PLASMA\nMÉTODO: COAGULOMÉTRICO\nTEMPO DE PROTROMBINA: De: 9.4 até 12.5 segundos\nINR: De: 0.8 até 1.2\n12.0 segundos\n1.08\nNORMAL DO DIA: 11.7 segundos\n${note}`,9),
+ page(`HEMOGRAMA\nMaterial: SANGUE TOTAL EDTA\nMétodo..: CONTAGEM AUTOMATIZADA\nERITROGRAMA Valor de referência\nHemácias...........: 3.64 milhões/mm3 De 4.52 até 6 milhões/mm3\nHemoglobina........: De 13 até 18 g/dL\nHematócrito........: De 40 até 54 %\n10.6 g/dL\nVC M . . . . . . : 89.3 fL De 78 até 100 fL\n32.5 %\nHC M . . . . . . : 29.1 pg De 27 até 31 pg\nRDW................: 14.7 % De 11.6 até 15 %\nLEUCOGRAMA Valor de referência\nLe u c ó c i t o s. . . . . . . . . : 8420 /mm³ De 4000 até 11300 /mm³\nNe u t r ó f i l os . . . . . . . . : 72.7 % 6123.4 /mm³ De 1800 até 7800 /mm³\nS e g m e n t ad o s . . . . : 72.7 % 6123.4 /mm³ De 1800 até 7800 /mm³\nLi n f ó c i t o s. . . . . . . . . : 2 1 . 5 % 1810.7 /mm³ De 1000 até 4800 /mm³\nPLAQUETAS Valor de referência\nPl a q u e t a s .. . . . . . . . . : 227 mil/mm³ De 150 até 450 mil/mm³`,10),
+ page(`LAUDO EVOLUTIVO\nRESULTADOS\nANALITOS PEDIDO_ATUAL PEDIDO_ANTERIOR VALORES DE REFERÊNCIA\n18/09/2026\n06:15\n17/09/2026\n07:10\nCreatinina: 0.86 0.92 De: 0.7 até 1.20 mg/dL\nAlbumina: 3.80 3.60 De: 3.5 até 5 g/dL\nTGO 29.0 38.0 De: 17 até 59 U/L`,11,false),
+ page(`LAUDO EVOLUTIVO\nRESULTADOS\nANALITOS PEDIDO_ATUAL PEDIDO_ANTERIOR VALORES DE REFERÊNCIA\n18/09/2026\n06:15\n17/09/2026\n07:10\nHemoglobina: 10.6 10.2 De 13 até 18 g/dL\nLeucócitos: 8420 9100 De 4000 até 11300 /mm³\nNeutrófilos: 72.7 75.0\nPlaquetas: 227 218 De 150 até 450 mil/mm³`,12,false),
+].join('\n');
+
+export const REPORT_EXPECTED = '18/09: Hb 10.6 Ht 32.5 Leuco 8420 N 6123.4 Linf 1810.7 Plaq 227k | Ur 35.0 Cr 0.86 - eTFG 88 Na 139 K 4.2 Cai 1.18 | TGO 29 TGP 31 FA 98 GGT 62 Bi 0.30 Bd 0.12 Bt 0.42 Pt 6.70 Alb 3.80 INR 1.08 | TP 12.0 | PCR 0.40 | GasoV: pH 7.36 pCO2 42 pO2 44 BIC 23.6 BE -1.2 SatO2 78 Lac 1.1 Na 137 K 4.0';

@@ -16,7 +16,7 @@
     <label id="dropzone" class="dropzone" for="pdf"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span><strong id="pdf-label">Escolher ou arrastar um PDF</strong><small>Texto selecionável · até 20 MB e 80 páginas</small></span><span class="file-badge">PDF</span></label><input id="pdf" class="visually-hidden" type="file" accept="application/pdf,.pdf">
     <p class="divider"><span>ou cole o texto do laudo</span></p>
     <label class="visually-hidden" for="source">Texto original dos exames</label><textarea id="source" spellcheck="false" placeholder="Coleta: 25/08/2026 08:30&#10;Hemoglobina: 12,3 g/dL&#10;Leucócitos: 5.010 /mm³&#10;Plaquetas: 243.000 /mm³&#10;Creatinina: 0,40 mg/dL&#10;..." aria-describedby="source-help"></textarea>
-    <p id="source-help" class="help">Inclua as datas de coleta. Resultados sem valor serão omitidos.</p>
+    <p id="source-help" class="help">Cole o laudo completo, incluindo as datas de coleta no início ou no rodapé.</p>
     <div class="options"><label for="date">Data para trechos sem data<input id="date" type="date"></label><label class="check"><input id="year" type="checkbox"> Mostrar ano</label></div>
     <div class="source-actions"><button id="generate" class="primary">Gerar resumo</button><button id="clear" class="secondary">Limpar tudo</button></div>
     <p id="status" class="status" role="status" aria-live="polite">Pronto para receber seus exames.</p>
@@ -24,6 +24,7 @@
    <article class="panel result-panel"><div class="panel-heading"><div><span class="step">2</span><h2>Resumo para conferir</h2></div><span id="count" class="count">0 resultados</span></div>
     <div id="empty" class="empty"><div class="empty-symbol" aria-hidden="true">≡</div><h3>Seu resumo aparece aqui.</h3><p>Abreviações usuais, grupos separados por <code>|</code><br>e gasometria sempre por último.</p><button id="sample-empty" class="text-button">Ver um exemplo</button></div>
     <div id="result-content" hidden><div class="result-meta"><span id="collections"></span><span class="editable">Texto editável</span></div><label class="visually-hidden" for="summary">Resumo editável para o prontuário</label><textarea id="summary" spellcheck="false"></textarea><p class="review-note">Confira datas e valores com o laudo antes de usar no prontuário. Você pode ajustar o texto acima.</p><button id="copy" class="primary copy-button">Copiar resumo</button></div>
+    <p id="history-note" class="help" hidden>Quadro evolutivo identificado: o resumo usa os resultados atuais do laudo. As colunas históricas ficaram de fora.</p>
     <div id="issues-box" class="issues" hidden><h3 id="issues-title">Pontos para conferir</h3><ul id="issues"></ul></div>
     <details id="audit" hidden><summary>Conferir valores e trechos originais <span id="audit-count"></span></summary><div class="table-wrap"><table><thead><tr><th>Exame</th><th>Valor</th><th>Trecho original</th></tr></thead><tbody id="audit-body"></tbody></table></div></details>
     <details id="ignored" hidden><summary>Ver trechos que não entraram no resumo <span id="ignored-count"></span></summary><p class="help">Revise esta lista: exames sem suporte, culturas e outros achados podem precisar de inclusão manual.</p><ul id="ignored-list" class="ignored-list"></ul></details>
@@ -32,6 +33,6 @@
   </section>
   <section id="como-funciona" class="how"><div><p class="eyebrow">FEITO PARA O SEU FLUXO</p><h2>Enxuto no texto.<br>Cuidadoso nos detalhes.</h2></div><div class="how-grid"><div><h3>Uma coleta, uma linha</h3><p>Data primeiro, coletas recentes no topo e horários preservados quando disponíveis.</p></div><div><h3>Na ordem que você usa</h3><p>Hemograma, renal e eletrólitos, hepático, demais grupos, marcadores e gasometria.</p></div><div><h3>O original ao lado</h3><p>Confira cada valor extraído no trecho de origem. Valores conflitantes não são escolhidos automaticamente.</p></div><div><h3>Limites às claras</h3><p>Versão inicial por regras, sem IA e sem interpretação clínica. PDF escaneado, laudos de imagem e culturas narrativas precisam de tratamento manual.</p></div></div></section>
  </main><footer class="footer"><span class="brand footer-brand">Lab<span>Pronto</span></span><span>Exames organizados. Revisão clínica com você.</span><span>Versão inicial · processamento local</span></footer>
- <script type="module" src="./app.mjs"></script>
+ <script type="module" src="./app.mjs?v=20261204.2"></script>
 </body>
 </html>

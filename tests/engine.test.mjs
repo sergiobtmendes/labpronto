@@ -4,7 +4,7 @@ import {summarize,SAMPLE,normalizeNumber} from '../engine.mjs';
 
 test('formato solicitado, grupos, milhares, decimais e gasometria por último',()=>{
  const r=summarize(SAMPLE);
- assert.equal(r.text.split('\n')[0],'25/08 08:30: Hb 12.3 Leuco 5010 N 2460 Plaq 243k | Ur 32 Cr 0.40 eTFG >90 Na 138 K 4.1 | TGO 22 TGP 18 | PCR 12 | GasoV: pH 7.38 BIC 31.4 Lac 1.3');
+ assert.equal(r.text.split('\n')[0],'25/08: Hb 12.3 Leuco 5010 N 2460 Plaq 243k | Ur 32 Cr 0.40 - eTFG >90 Na 138 K 4.1 | TGO 22 TGP 18 | PCR 12 | GasoV: pH 7.38 BIC 31.4 Lac 1.3');
  assert.equal(r.collections,2);assert.equal(r.issues.length,0);
 });
 test('ordena coletas e preserva dois horários no mesmo dia',()=>{
@@ -54,5 +54,5 @@ test('preserva sinais negativos e comparadores, sem confundir unidade mg com mag
 });
 test('cabeçalho de histórico bloqueia seus resultados até a próxima coleta',()=>{
  const r=summarize('Coleta: 01/12/2026\nHb 12\nResultados anteriores\nHb 10\nCr 2\nColeta: 02/12/2026\nHb 13');
- assert.equal(r.text,'02/12: Hb 13\n01/12: Hb 12');assert.equal(r.ignored.length,3);
+ assert.equal(r.text,'02/12: Hb 13\n01/12: Hb 12');assert.equal(r.historyOmitted,true);
 });
